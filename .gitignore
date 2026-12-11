@@ -1,0 +1,25 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and local tooling
+.vscode/
+.idea/
+*.swp
+
+# Logs and caches
+*.log
+npm-debug.log*
+node_modules/
+.cache/
+.ocr/
+
+# Build output (not used by this static site, kept for safety)
+dist/
+build/

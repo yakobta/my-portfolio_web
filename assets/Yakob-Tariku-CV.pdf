@@ -1,0 +1,72 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 4 0 R >>
+endobj
+4 0 obj
+<< /Length 3285 >>
+stream
+0.984 0.961 0.906 rg 0 0 595 842 re f
+0.0 0.227 0.141 rg 0 772 595 70 re f
+BT 0.984 0.961 0.906 rg /F2 24 Tf 56 798 Td (YAKOB TARIKU) Tj ET
+BT 0.86 0.9 0.85 rg /F1 9.5 Tf 56 782 Td (Computer Science Student  |  AI Engineering & Full-Stack Development) Tj ET
+BT 1.0 0.675 0.0 rg /F2 8 Tf 421 800 Td (PLACEHOLDER CV) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 742 Td (Ambo University, Ethiopia  |  tarikuyakob02@gmail.com) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 728 Td (github.com/tarikuyakob02  |  linkedin.com/in/yakob-tariku) Tj ET
+0.86 0.82 0.73 RG 0.7 w 56 702 m 539 702 l S
+BT 0.0 0.227 0.141 rg /F2 11 Tf 56 672 Td (PROFILE) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 656 Td (Computer Science student at Ambo University focused on AI engineering, backend systems, and) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 642 Td (full-stack development. Learns by building practical software that solves real problems, with an) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 628 Td (interest in making education and AI-assisted learning more accessible to Ethiopian students.) Tj ET
+BT 0.0 0.227 0.141 rg /F2 11 Tf 56 600 Td (FOCUS AREAS) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 584 Td (AI Engineering - AI fundamentals and language-model integration.) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 570 Td (Full-Stack Development - interfaces connected to working backend services.) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 556 Td (Backend Engineering - APIs, databases, and hands-on data processing.) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 542 Td (AI-Powered Applications - accessible learning tools for real needs.) Tj ET
+BT 0.0 0.227 0.141 rg /F2 11 Tf 56 514 Td (TECHNICAL SKILLS) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 498 Td (Languages: Python, JavaScript, FastAPI) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 484 Td (Web: HTML, CSS, REST APIs) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 470 Td (Databases: SQLite, SQL) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 456 Td (AI & learning: artificial intelligence fundamentals, LLM API integration) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 442 Td (Tools: Git, GitHub, Vite, pytest) Tj ET
+BT 0.0 0.227 0.141 rg /F2 11 Tf 56 414 Td (EDUCATION) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 398 Td (BSc in Computer Science - Ambo University, Ethiopia \(in progress\)) Tj ET
+BT 0.0 0.227 0.141 rg /F2 11 Tf 56 370 Td (CERTIFICATIONS) Tj ET
+BT 0.16 0.23 0.19 rg /F1 10 Tf 56 354 Td (Artificial Intelligence Fundamentals - Udacity) Tj ET
+BT 0.0 0.227 0.141 rg /F2 11 Tf 56 326 Td (SELECTED WORK) Tj ET
+BT 0.16 0.23 0.19 rg /F2 10 Tf 56 310 Td (EthioMind) Tj ET
+BT 0.16 0.23 0.19 rg /F1 9.5 Tf 56 297 Td (Ethiopian education technology platform making educational resources and AI-assisted learning more) Tj ET
+BT 0.16 0.23 0.19 rg /F1 9.5 Tf 56 284 Td (accessible to students.) Tj ET
+BT 0.16 0.23 0.19 rg /F2 10 Tf 56 263 Td (Satellite Ground Station) Tj ET
+BT 0.16 0.23 0.19 rg /F1 9.5 Tf 56 250 Td (Ground station simulation that generates telemetry, receives UDP packets, stores them in SQLite, and) Tj ET
+BT 0.16 0.23 0.19 rg /F1 9.5 Tf 56 237 Td (serves data through FastAPI with a browser dashboard.) Tj ET
+0.86 0.82 0.73 RG 0.7 w 56 210 m 539 210 l S
+BT 0.45 0.52 0.47 rg /F1 8 Tf 56 194 Td (This is a placeholder CV. Replace assets/Yakob-Tariku-CV.pdf with your own.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000003594 00000 n 
+0000003691 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3793
+%%EOF
