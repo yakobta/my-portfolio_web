@@ -20,7 +20,7 @@
 window.portfolioProjects = [
   {
     id: "ethiomind",
-    title: "EthioMind",
+    title: "AI-Powered Educational App",
     tags: ["Education", "Technology", "In development"],
     description:
       "An Ethiopian education technology platform focused on making educational resources and AI-assisted learning more accessible to Ethiopian students. Its development direction is practical, locally relevant support for learning.",
