@@ -23,7 +23,7 @@ window.portfolioProjects = [
     title: "AI-Powered Educational App",
     tags: ["Education", "Technology", "In development"],
     description:
-      "An Ethiopian education technology platform focused on making educational resources and AI-assisted learning more accessible to Ethiopian students. Its development direction is practical, locally relevant support for learning.",
+      "An Ethiopian education technology platform for students that is being developed to make learning resources and AI-assisted study support more accessible. The project is focused on practical educational needs and currently remains in development.",
     url: "",
     image: "",
     imageAlt: "AI-Powered Educational App interface preview",
@@ -36,7 +36,7 @@ window.portfolioProjects = [
     title: "Satellite Ground Station",
     tags: ["Python", "SQLite", "FastAPI", "NumPy"],
     description:
-      "A ground station prototype that generates simulated satellite telemetry, receives packets over UDP, and stores them in SQLite. Separate simulation, ingestion, and API modules support orbital calculations, a FastAPI telemetry service, and a browser dashboard. This is a software simulation, not a live satellite communications deployment.",
+      "A software simulation that generates satellite telemetry, receives packets over UDP, and stores telemetry in SQLite. A FastAPI service exposes the data, with a browser dashboard for monitoring the simulated system. This is not a live satellite communications deployment.",
     url: "https://github.com/yakobta/satellite-system",
     image: "",
     imageAlt: "Satellite ground station system interface preview",

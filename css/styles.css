@@ -316,6 +316,14 @@ h3 {
   opacity: 0.55;
 }
 
+.hero-tagline {
+  margin-bottom: 0.8rem;
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
 .hero-title {
   font-size: clamp(3.2rem, 5.35vw, 5.35rem);
   line-height: 0.97;
@@ -626,7 +634,7 @@ h3 {
 
 .focus-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.1rem, 2.4vw, 1.75rem);
 }
 
@@ -912,7 +920,7 @@ h3 {
 .education-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(2.5rem, 5vw, 5rem);
+  gap: clamp(2.5rem, 5vw, 5rem) clamp(2.5rem, 5vw, 5rem);
 }
 
 .edu-item {
