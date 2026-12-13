@@ -1080,6 +1080,21 @@ h3 {
     18px 22px 34px -28px rgba(0, 40, 24, 0.5);
 }
 
+.project-thumbnail-button {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.project-thumbnail-button:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: -3px;
+}
+
 .project-thumbnail img {
   width: 100%;
   height: 100%;
@@ -1089,6 +1104,66 @@ h3 {
 
 .project:hover .project-thumbnail img {
   transform: scale(1.025);
+}
+
+.project-preview-dialog {
+  width: min(92vw, 1120px);
+  max-height: 90vh;
+  padding: 0;
+  border: 1px solid rgba(200, 146, 46, 0.38);
+  border-radius: 8px;
+  background: var(--green-deep);
+  color: var(--cream);
+  box-shadow: 0 32px 80px rgba(0, 20, 12, 0.55);
+}
+
+.project-preview-dialog::backdrop {
+  background: rgba(0, 40, 24, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+.project-preview-panel {
+  position: relative;
+  padding: clamp(0.75rem, 2vw, 1.25rem);
+}
+
+.project-preview-close {
+  position: absolute;
+  z-index: 2;
+  right: 1.25rem;
+  top: 1.25rem;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(251, 245, 231, 0.24);
+  border-radius: 50%;
+  background: rgba(0, 40, 24, 0.86);
+  color: var(--cream);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.project-preview-close:focus-visible {
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.project-preview-content {
+  display: grid;
+  gap: 1rem;
+  max-height: calc(90vh - 2.5rem);
+  overflow: auto;
+}
+
+.project-preview-content img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 6px;
+  background: var(--cream-soft);
 }
 
 .project-thumbnail-placeholder {

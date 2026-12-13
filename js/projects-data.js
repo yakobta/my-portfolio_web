@@ -26,8 +26,8 @@ window.portfolioProjects = [
     description:
       "An Ethiopian education technology platform focused on making educational resources more accessible through AI-assisted learning tools. The platform explores practical learning support designed around the needs of Ethiopian students.",
     url: "https://github.com/yakobta/EthioMind",
-    image: "",
-    imageAlt: "AI-Powered Educational App interface preview",
+    image: "assets/projects/ethiomind-preview.png",
+    imageAlt: "EthioMind educational platform landing interface",
     thumbnailPlaceholder: "AI Learning Platform",
     thumbnailTone: "learning",
     year: "2025"
@@ -42,8 +42,8 @@ window.portfolioProjects = [
     url: "https://github.com/yakobta/Memori",
     originalUrl: "https://github.com/MemoriLabs/Memori",
     originalName: "MemoriLabs/Memori",
-    image: "",
-    imageAlt: "Memori agent memory project placeholder",
+    image: "assets/projects/memori-preview.png",
+    imageAlt: "Memori SDK quickstart and agent memory project documentation",
     thumbnailPlaceholder: "Memori · Agent Memory",
     thumbnailTone: "memori",
     year: "2025"
@@ -56,8 +56,8 @@ window.portfolioProjects = [
     description:
       "A Python-based ground station prototype that simulates satellite telemetry, receives packets over UDP, and stores telemetry data in SQLite. Its modular architecture separates simulation, telemetry ingestion, API services, and browser-based monitoring, while exploring orbital calculations and telemetry visualization. This is a software simulation, not a deployed live satellite communications system.",
     url: "https://github.com/yakobta/satellite-system",
-    image: "",
-    imageAlt: "Satellite ground station system interface preview",
+    image: "assets/projects/satellite-ground-station.png",
+    imageAlt: "Satellite Ground Station live telemetry dashboard showing simulated packet and mission metrics",
     thumbnailPlaceholder: "Ground Station System",
     thumbnailTone: "satellite",
     year: "2025"

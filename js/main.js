@@ -93,6 +93,13 @@
       thumbnail.className = "project-thumbnail";
 
       if (project.image) {
+        const previewButton = document.createElement("button");
+        previewButton.type = "button";
+        previewButton.className = "project-thumbnail-button";
+        previewButton.setAttribute("aria-label", `Expand preview: ${project.title}`);
+        previewButton.dataset.previewImages = JSON.stringify(project.previewImages || [project.image]);
+        previewButton.dataset.previewAlt = project.imageAlt || `${project.title} project preview`;
+
         const image = document.createElement("img");
         image.src = project.image;
         image.alt = project.imageAlt || `${project.title} project preview`;
@@ -100,7 +107,8 @@
         image.decoding = "async";
         image.width = 1440;
         image.height = 810;
-        thumbnail.appendChild(image);
+        previewButton.appendChild(image);
+        thumbnail.appendChild(previewButton);
       } else {
         thumbnail.className += ` project-thumbnail-placeholder project-thumbnail-${project.thumbnailTone || "learning"}`;
         thumbnail.setAttribute("role", "img");
@@ -172,6 +180,64 @@
       }
 
       list.appendChild(article);
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Project preview lightbox
+     ------------------------------------------------------------------------ */
+
+  function initProjectLightbox() {
+    const existing = $("#projectPreviewDialog");
+    if (existing) return;
+
+    const dialog = document.createElement("dialog");
+    dialog.id = "projectPreviewDialog";
+    dialog.className = "project-preview-dialog";
+
+    const panel = document.createElement("div");
+    panel.className = "project-preview-panel";
+
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "project-preview-close";
+    close.setAttribute("aria-label", "Close project preview");
+    close.textContent = "×";
+
+    const content = document.createElement("div");
+    content.className = "project-preview-content";
+
+    panel.append(close, content);
+    dialog.appendChild(panel);
+    document.body.appendChild(dialog);
+
+    close.addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    $$(".project-thumbnail-button").forEach((button) => {
+      button.addEventListener("click", () => {
+        content.replaceChildren();
+        let images = [button.dataset.previewImages];
+        try {
+          const parsed = JSON.parse(button.dataset.previewImages || "[]");
+          if (Array.isArray(parsed)) images = parsed;
+        } catch {}
+
+        images.forEach((src) => {
+          if (!src) return;
+          const image = document.createElement("img");
+          image.src = src;
+          image.alt = button.dataset.previewAlt || "Expanded project preview";
+          image.loading = "eager";
+          image.width = 1440;
+          image.height = 810;
+          content.appendChild(image);
+        });
+
+        if (typeof dialog.showModal === "function") dialog.showModal();
+      });
     });
   }
 
@@ -475,6 +541,7 @@
     renderProjects();
     initNavigation();
     initReveals();
+    initProjectLightbox();
     initFocusCards();
     initProjectCards();
     initImageFallbacks();
