@@ -738,6 +738,78 @@ h3 {
   line-height: 0;
 }
 
+.project-body {
+  min-width: 0;
+}
+
+.project-thumbnail {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  border: 1px solid var(--line-deep);
+  border-radius: 8px;
+  background: var(--cream-soft);
+}
+
+.project-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.project:hover .project-thumbnail img {
+  transform: scale(1.025);
+}
+
+.project-thumbnail-placeholder {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  color: var(--cream);
+  background:
+    linear-gradient(135deg, rgba(255, 172, 0, 0.12), transparent 38%),
+    var(--green-deep);
+}
+
+.project-thumbnail-satellite {
+  background:
+    linear-gradient(135deg, rgba(255, 172, 0, 0.14), transparent 42%),
+    linear-gradient(rgba(176, 189, 173, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 189, 173, 0.08) 1px, transparent 1px),
+    var(--green-deep);
+  background-size: auto, 32px 32px, 32px 32px, auto;
+}
+
+.project-thumbnail-learning {
+  background:
+    radial-gradient(circle at 82% 22%, rgba(255, 172, 0, 0.22) 0 6%, transparent 6.5%),
+    var(--green);
+}
+
+.project-thumbnail-mark {
+  display: grid;
+  width: clamp(3.25rem, 7vw, 4.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  align-self: flex-start;
+  border: 1px solid rgba(251, 245, 231, 0.38);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.project-thumbnail-label {
+  max-width: 70%;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1.05;
+  text-align: right;
+}
+
 .project-desc {
   max-width: 34rem;
   color: var(--sage);
@@ -788,11 +860,49 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+.skill-group ul {
+  display: grid;
+  gap: 0.32rem;
+}
+
 .skill-group li {
-  padding: 0.38rem 0;
+  min-width: 0;
   color: var(--sage);
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+  min-height: 44px;
+  padding: 0.42rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  transition: transform 0.25s var(--ease-out), border-color 0.25s ease, background 0.25s ease;
+}
+
+.skill-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--line);
+  background: rgba(214, 217, 201, 0.18);
+}
+
+.skill-item img,
+.skill-icon {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.skill-icon {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* --------------------------------------------------------------------------

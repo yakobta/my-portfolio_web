@@ -85,9 +85,40 @@
         info.appendChild(tags);
       }
 
-      /* Right column: description */
+      /* Right column: thumbnail + description */
       const body = document.createElement("div");
       body.className = "project-body";
+
+      const thumbnail = document.createElement("div");
+      thumbnail.className = "project-thumbnail";
+
+      if (project.image) {
+        const image = document.createElement("img");
+        image.src = project.image;
+        image.alt = project.imageAlt || `${project.title} project preview`;
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.width = 1440;
+        image.height = 810;
+        thumbnail.appendChild(image);
+      } else {
+        thumbnail.className += ` project-thumbnail-placeholder project-thumbnail-${project.thumbnailTone || "learning"}`;
+        thumbnail.setAttribute("role", "img");
+        thumbnail.setAttribute("aria-label", `${project.title}: screenshot placeholder`);
+
+        const mark = document.createElement("span");
+        mark.className = "project-thumbnail-mark";
+        mark.setAttribute("aria-hidden", "true");
+        mark.textContent = project.thumbnailTone === "satellite" ? "GS" : "AI";
+
+        const label = document.createElement("span");
+        label.className = "project-thumbnail-label";
+        label.textContent = project.thumbnailPlaceholder || "Project preview";
+
+        thumbnail.append(mark, label);
+      }
+
+      body.appendChild(thumbnail);
 
       const description = document.createElement("p");
       description.className = "project-desc";

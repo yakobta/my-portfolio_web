@@ -26,6 +26,9 @@ window.portfolioProjects = [
       "An Ethiopian education technology platform focused on making educational resources and AI-assisted learning more accessible to Ethiopian students. Its development direction is practical, locally relevant support for learning.",
     url: "",
     image: "",
+    imageAlt: "AI-Powered Educational App interface preview",
+    thumbnailPlaceholder: "AI Learning Platform",
+    thumbnailTone: "learning",
     year: "2025"
   },
   {
@@ -36,6 +39,9 @@ window.portfolioProjects = [
       "A ground station prototype that generates simulated satellite telemetry, receives packets over UDP, and stores them in SQLite. Separate simulation, ingestion, and API modules support orbital calculations, a FastAPI telemetry service, and a browser dashboard. This is a software simulation, not a live satellite communications deployment.",
     url: "https://github.com/yakobta/satellite-system",
     image: "",
+    imageAlt: "Satellite ground station system interface preview",
+    thumbnailPlaceholder: "Ground Station System",
+    thumbnailTone: "satellite",
     year: "2025"
   }
 ];
