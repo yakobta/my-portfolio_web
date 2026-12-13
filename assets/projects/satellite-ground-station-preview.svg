@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
+  <title id="title">Satellite ground station concept</title>
+  <desc id="desc">A generated technical diagram showing simulated telemetry, orbital position, UDP packets, and SQLite storage.</desc>
+  <rect width="1440" height="810" fill="#FBF5E7"/>
+  <rect x="72" y="60" width="1296" height="690" rx="24" fill="#002818" stroke="#FFAC00" stroke-width="3"/>
+  <text x="110" y="128" fill="#FBF5E7" font-family="Georgia, serif" font-size="42" font-weight="700">Ground station telemetry</text>
+  <rect x="110" y="154" width="190" height="38" rx="19" fill="#315E4B"/>
+  <circle cx="132" cy="173" r="7" fill="#FFAC00"/>
+  <text x="150" y="180" fill="#C8CFC0" font-family="Arial, sans-serif" font-size="16">SIMULATION MODE</text>
+
+  <g fill="#F7F2E4" stroke="#415D50" stroke-width="2"><rect x="110" y="230" width="255" height="130" rx="14"/><rect x="385" y="230" width="255" height="130" rx="14"/><rect x="660" y="230" width="255" height="130" rx="14"/><rect x="935" y="230" width="395" height="130" rx="14"/></g>
+  <g fill="#415D50" font-family="Arial, sans-serif" font-size="16"><text x="136" y="268">PACKETS RECEIVED</text><text x="411" y="268">BATTERY</text><text x="686" y="268">TEMPERATURE</text><text x="961" y="268">UDP SIGNAL</text></g>
+  <g fill="#002818" font-family="Arial, sans-serif" font-size="42" font-weight="700"><text x="136" y="330">60</text><text x="411" y="330">85.2%</text><text x="686" y="330">-10.8°C</text><text x="961" y="330">81.3%</text></g>
+
+  <rect x="110" y="390" width="790" height="300" rx="18" fill="#0A1F16" stroke="#415D50" stroke-width="2"/>
+  <text x="142" y="430" fill="#C8CFC0" font-family="Arial, sans-serif" font-size="18">Orbital simulation</text>
+  <ellipse cx="505" cy="540" rx="290" ry="110" fill="none" stroke="#315E4B" stroke-width="3" transform="rotate(-12 505 540)"/>
+  <ellipse cx="505" cy="540" rx="210" ry="78" fill="none" stroke="#415D50" stroke-width="2" stroke-dasharray="10 10" transform="rotate(-12 505 540)"/>
+  <circle cx="505" cy="540" r="58" fill="#315E4B" stroke="#C8CFC0" stroke-width="3"/>
+  <path d="M505 482c18 20 25 38 25 58s-7 38-25 58c-18-20-25-38-25-58s7-38 25-58Z" fill="#FFAC00" opacity="0.9"/>
+  <g transform="translate(758 474)"><rect x="-28" y="-18" width="56" height="36" rx="8" fill="#FFAC00"/><rect x="-18" y="-48" width="36" height="30" rx="6" fill="#C8CFC0"/><line x1="0" y1="18" x2="0" y2="62" stroke="#FBF5E7" stroke-width="4"/><line x1="-22" y1="62" x2="22" y2="62" stroke="#FBF5E7" stroke-width="4"/></g>
+
+  <rect x="930" y="390" width="400" height="300" rx="18" fill="#F7F2E4"/>
+  <text x="962" y="430" fill="#002818" font-family="Arial, sans-serif" font-size="18" font-weight="700">Telemetry pipeline</text>
+  <g fill="#315E4B" stroke="#003A24" stroke-width="2"><rect x="962" y="466" width="118" height="64" rx="12"/><rect x="1122" y="466" width="176" height="64" rx="12"/><rect x="962" y="568" width="336" height="64" rx="12"/></g>
+  <g fill="#FBF5E7" font-family="Arial, sans-serif" font-size="16" text-anchor="middle"><text x="1021" y="495">UDP</text><text x="1021" y="517">Packets</text><text x="1210" y="504">Ingestion</text><text x="1130" y="597">SQLite telemetry records</text></g>
+  <path d="M1080 498h42" stroke="#FFAC00" stroke-width="6" stroke-linecap="round"/><path d="M1122 530v38" stroke="#FFAC00" stroke-width="6" stroke-linecap="round"/>
+  <text x="720" y="724" text-anchor="middle" fill="#C8CFC0" font-family="Arial, sans-serif" font-size="17">Software simulation · not live satellite communications</text>
+</svg>

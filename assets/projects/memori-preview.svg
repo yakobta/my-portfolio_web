@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810" role="img" aria-labelledby="title desc">
+  <title id="title">Memori agent memory concept</title>
+  <desc id="desc">A generated technical architecture diagram showing conversation memory, agent execution, storage, and recall.</desc>
+  <rect width="1440" height="810" fill="#FBF5E7"/>
+  <rect x="72" y="60" width="1296" height="690" rx="24" fill="#F7F2E4" stroke="#003A24" stroke-width="3"/>
+  <text x="110" y="128" fill="#002818" font-family="Georgia, serif" font-size="44" font-weight="700">Agent memory flow</text>
+  <text x="110" y="166" fill="#415D50" font-family="Arial, sans-serif" font-size="20">Conversation  ·  Execution  ·  Storage  ·  Recall</text>
+
+  <g stroke="#FFAC00" stroke-width="8" stroke-linecap="round" fill="none"><path d="M310 405H470"/><path d="M700 405H860"/><path d="M1090 405H1210"/><path d="M980 340c0-90 120-110 150-40"/></g>
+
+  <rect x="110" y="270" width="200" height="270" rx="18" fill="#FFFDF7" stroke="#DBD1BA" stroke-width="3"/>
+  <circle cx="210" cy="340" r="42" fill="#315E4B"/>
+  <path d="M190 340c0-18 9-32 20-32s20 14 20 32-9 32-20 32-20-14-20-32Z" fill="none" stroke="#FBF5E7" stroke-width="5"/>
+  <text x="210" y="410" text-anchor="middle" fill="#002818" font-family="Arial, sans-serif" font-size="24" font-weight="700">Agent</text>
+  <text x="210" y="447" text-anchor="middle" fill="#415D50" font-family="Arial, sans-serif" font-size="18">Conversation</text>
+  <text x="210" y="472" text-anchor="middle" fill="#415D50" font-family="Arial, sans-serif" font-size="18">and actions</text>
+
+  <rect x="470" y="270" width="230" height="270" rx="18" fill="#003A24"/>
+  <rect x="515" y="310" width="140" height="90" rx="14" fill="#315E4B" stroke="#C8CFC0" stroke-width="2"/>
+  <text x="585" y="344" text-anchor="middle" fill="#FBF5E7" font-family="Arial, sans-serif" font-size="18" font-weight="700">Memori</text>
+  <text x="585" y="372" text-anchor="middle" fill="#C8CFC0" font-family="Arial, sans-serif" font-size="16">Collector</text>
+  <text x="585" y="428" text-anchor="middle" fill="#FFAC00" font-family="Arial, sans-serif" font-size="18">Structure</text>
+  <text x="585" y="458" text-anchor="middle" fill="#C8CFC0" font-family="Arial, sans-serif" font-size="17">conversations</text>
+  <text x="585" y="484" text-anchor="middle" fill="#C8CFC0" font-family="Arial, sans-serif" font-size="17">and executions</text>
+
+  <rect x="860" y="270" width="230" height="270" rx="18" fill="#FFFDF7" stroke="#DBD1BA" stroke-width="3"/>
+  <g fill="#003A24"><rect x="905" y="322" width="140" height="32" rx="8"/><rect x="905" y="376" width="140" height="32" rx="8"/><rect x="905" y="430" width="140" height="32" rx="8"/></g>
+  <g fill="#FBF5E7" font-family="Arial, sans-serif" font-size="16"><text x="975" y="344" text-anchor="middle">Facts</text><text x="975" y="398" text-anchor="middle">Decisions</text><text x="975" y="452" text-anchor="middle">Tool context</text></g>
+  <text x="975" y="502" text-anchor="middle" fill="#415D50" font-family="Arial, sans-serif" font-size="17">Structured memory</text>
+
+  <rect x="1210" y="270" width="120" height="270" rx="18" fill="#315E4B"/>
+  <text x="1270" y="320" text-anchor="middle" fill="#FBF5E7" font-family="Arial, sans-serif" font-size="18" font-weight="700">Recall</text>
+  <circle cx="1270" cy="390" r="48" fill="#003A24" stroke="#FFAC00" stroke-width="4"/>
+  <path d="M1248 390h44M1270 368v44" stroke="#FFAC00" stroke-width="6" stroke-linecap="round"/>
+  <text x="1270" y="468" text-anchor="middle" fill="#C8CFC0" font-family="Arial, sans-serif" font-size="16">Relevant</text>
+  <text x="1270" y="492" text-anchor="middle" fill="#C8CFC0" font-family="Arial, sans-serif" font-size="16">context</text>
+
+  <text x="720" y="668" text-anchor="middle" fill="#415D50" font-family="Arial, sans-serif" font-size="18">MemoriLabs project concept · fork explored for CodeSprint</text>
+</svg>
