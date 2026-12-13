@@ -34,7 +34,7 @@ window.portfolioProjects = [
     tags: ["Python", "SQLite", "FastAPI", "NumPy"],
     description:
       "A ground station prototype that generates simulated satellite telemetry, receives packets over UDP, and stores them in SQLite. Separate simulation, ingestion, and API modules support orbital calculations, a FastAPI telemetry service, and a browser dashboard. This is a software simulation, not a live satellite communications deployment.",
-    url: "",
+    url: "https://github.com/yakobta/satellite-system",
     image: "",
     year: "2025"
   }
