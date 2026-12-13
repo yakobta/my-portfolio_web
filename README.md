@@ -83,7 +83,7 @@ without touching the render logic in `main.js`.
 
 Search `index.html` for:
 
-- `tarikuyakob02@gmail.com` — used in the footer heading and email link
+- `yakob.tariku.official@gmail.com` — used in the footer heading and email link
 - `github.com/tarikuyakob02` — GitHub URL
 - `linkedin.com/in/yakob-tariku` — LinkedIn URL
 

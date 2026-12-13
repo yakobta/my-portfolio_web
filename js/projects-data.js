@@ -21,10 +21,11 @@ window.portfolioProjects = [
   {
     id: "ethiomind",
     title: "AI-Powered Educational App",
-    tags: ["Education", "Technology", "In development"],
+    categories: ["Education", "AI Applications", "In Development"],
+    technologies: [],
     description:
-      "An Ethiopian education technology platform for students that is being developed to make learning resources and AI-assisted study support more accessible. The project is focused on practical educational needs and currently remains in development.",
-    url: "",
+      "An Ethiopian education technology platform focused on making educational resources more accessible through AI-assisted learning tools. The platform explores practical learning support designed around the needs of Ethiopian students.",
+    url: "https://github.com/yakobta/EthioMind",
     image: "",
     imageAlt: "AI-Powered Educational App interface preview",
     thumbnailPlaceholder: "AI Learning Platform",
@@ -32,11 +33,28 @@ window.portfolioProjects = [
     year: "2025"
   },
   {
+    id: "memori",
+    title: "Memori",
+    categories: ["AI Engineering", "Agent Memory", "Hackathon"],
+    technologies: ["Python", "TypeScript", "LLM Integration"],
+    description:
+      "Explored Memori, an AI agent memory infrastructure project that supports persistent, structured memory across conversations and agent executions. The project explores long-term conversation memory, information retrieval, LLM integration, Python and TypeScript SDKs, and agent memory architecture. This fork was explored as a CodeSprint Hackathon participation project.",
+    url: "https://github.com/yakobta/Memori",
+    originalUrl: "https://github.com/MemoriLabs/Memori",
+    originalName: "MemoriLabs/Memori",
+    image: "",
+    imageAlt: "Memori agent memory project placeholder",
+    thumbnailPlaceholder: "Memori · Agent Memory",
+    thumbnailTone: "memori",
+    year: "2025"
+  },
+  {
     id: "satellite-ground-station",
     title: "Satellite Ground Station",
-    tags: ["Python", "SQLite", "FastAPI", "NumPy"],
+    categories: ["Software Engineering", "Backend Systems", "Simulation"],
+    technologies: ["Python", "SQLite", "FastAPI", "NumPy", "UDP"],
     description:
-      "A software simulation that generates satellite telemetry, receives packets over UDP, and stores telemetry in SQLite. A FastAPI service exposes the data, with a browser dashboard for monitoring the simulated system. This is not a live satellite communications deployment.",
+      "A Python-based ground station prototype that simulates satellite telemetry, receives packets over UDP, and stores telemetry data in SQLite. Its modular architecture separates simulation, telemetry ingestion, API services, and browser-based monitoring, while exploring orbital calculations and telemetry visualization. This is a software simulation, not a deployed live satellite communications system.",
     url: "https://github.com/yakobta/satellite-system",
     image: "",
     imageAlt: "Satellite ground station system interface preview",

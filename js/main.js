@@ -70,19 +70,19 @@
 
       info.appendChild(title);
 
-      if (Array.isArray(project.tags) && project.tags.length > 0) {
-        const tags = document.createElement("ul");
-        tags.className = "project-tags";
-        tags.setAttribute("aria-label", "Project tags");
+      if (Array.isArray(project.categories) && project.categories.length > 0) {
+        const categories = document.createElement("ul");
+        categories.className = "project-tags project-categories";
+        categories.setAttribute("aria-label", "Project categories");
 
-        project.tags.forEach((tag) => {
-          if (!tag) return;
+        project.categories.forEach((category) => {
+          if (!category) return;
           const item = document.createElement("li");
-          item.textContent = tag;
-          tags.appendChild(item);
+          item.textContent = category;
+          categories.appendChild(item);
         });
 
-        info.appendChild(tags);
+        info.appendChild(categories);
       }
 
       /* Right column: thumbnail + description */
@@ -124,6 +124,46 @@
       description.className = "project-desc";
       description.textContent = project.description || "";
       body.appendChild(description);
+
+      if (Array.isArray(project.technologies) && project.technologies.length > 0) {
+        const technologies = document.createElement("ul");
+        technologies.className = "project-technologies";
+        technologies.setAttribute("aria-label", "Technologies used");
+
+        project.technologies.forEach((technology) => {
+          if (!technology) return;
+          const item = document.createElement("li");
+          item.textContent = technology;
+          technologies.appendChild(item);
+        });
+
+        body.appendChild(technologies);
+      }
+
+      if (project.originalUrl) {
+        const attribution = document.createElement("p");
+        attribution.className = "project-attribution";
+
+        const originalLabel = document.createTextNode("Fork of ");
+        const originalLink = document.createElement("a");
+        originalLink.href = project.originalUrl;
+        originalLink.target = "_blank";
+        originalLink.rel = "noopener noreferrer";
+        originalLink.textContent = project.originalName || "original project";
+
+        attribution.append(originalLabel, originalLink);
+        body.appendChild(attribution);
+      }
+
+      if (project.url) {
+        const repositoryLink = document.createElement("a");
+        repositoryLink.className = "project-repository";
+        repositoryLink.href = project.url;
+        repositoryLink.target = "_blank";
+        repositoryLink.rel = "noopener noreferrer";
+        repositoryLink.textContent = "View on GitHub";
+        body.appendChild(repositoryLink);
+      }
 
       article.append(info, body);
 
@@ -176,6 +216,58 @@
     );
 
     elements.forEach((element) => observer.observe(element));
+  }
+
+  /* ------------------------------------------------------------------------
+     Project card depth
+     ------------------------------------------------------------------------ */
+
+  function initProjectCards() {
+    const cards = $$(".project");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!finePointer || reducedMotion) return;
+
+    cards.forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const bounds = card.getBoundingClientRect();
+        const px = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const py = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.setProperty("--project-tilt-x", `${(-py * 2).toFixed(2)}deg`);
+        card.style.setProperty("--project-tilt-y", `${(px * 3).toFixed(2)}deg`);
+      }, { passive: true });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--project-tilt-x", "0deg");
+        card.style.setProperty("--project-tilt-y", "0deg");
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Focus card depth
+     ------------------------------------------------------------------------ */
+
+  function initFocusCards() {
+    const cards = $$(".focus-card");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!finePointer || reducedMotion) return;
+
+    cards.forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const bounds = card.getBoundingClientRect();
+        const px = (event.clientX - bounds.left) / bounds.width - 0.5;
+        const py = (event.clientY - bounds.top) / bounds.height - 0.5;
+        card.style.setProperty("--tilt-x", `${(-py * 3).toFixed(2)}deg`);
+        card.style.setProperty("--tilt-y", `${(px * 4).toFixed(2)}deg`);
+      }, { passive: true });
+
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--tilt-x", "0deg");
+        card.style.setProperty("--tilt-y", "0deg");
+      });
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -279,7 +371,7 @@
   function initImageFallbacks() {
     $$(".portrait-img").forEach((image) => {
       const markMissing = () => {
-        const frame = image.closest(".hero-portrait");
+        const frame = image.closest(".portrait-mat");
         if (frame) frame.classList.add("is-missing");
         else image.classList.add("is-missing");
       };
@@ -293,169 +385,77 @@
   }
 
   /* ------------------------------------------------------------------------
-     Lightweight hero depth
+     3D portrait interaction
      ------------------------------------------------------------------------ */
 
-  function initHeroScene() {
-    const canvas = $(".hero-3d");
+  function initHeroPortrait() {
     const host = $(".hero-visual");
-    if (!canvas || !host) return;
+    const stack = $(".portrait-stack");
+    if (!host || !stack) return;
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const finePointer = window.matchMedia(
-      "(hover: hover) and (pointer: fine)"
-    ).matches;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reducedMotion || !finePointer) return;
 
-    import("https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js")
-      .then((THREE) => {
-        if (!canvas.isConnected) return;
+    let frame = 0;
+    let inView = true;
+    let currentX = -8;
+    let currentY = 4;
+    let targetX = -8;
+    let targetY = 4;
 
-        let renderer;
-        try {
-          renderer = new THREE.WebGLRenderer({
-            canvas,
-            alpha: true,
-            antialias: false,
-            powerPreference: "low-power"
-          });
-        } catch {
-          canvas.hidden = true;
-          return;
+    const render = () => {
+      currentX += (targetX - currentX) * 0.1;
+      currentY += (targetY - currentY) * 0.1;
+      stack.style.setProperty("--portrait-x", `${currentX}deg`);
+      stack.style.setProperty("--portrait-y", `${currentY}deg`);
+
+      const lightX = 50 + currentX * 1.8;
+      const lightY = 50 - currentY * 1.8;
+      host.style.setProperty("--light-x", `${lightX}%`);
+      host.style.setProperty("--light-y", `${lightY}%`);
+
+      if (
+        inView &&
+        (Math.abs(targetX - currentX) > 0.02 ||
+          Math.abs(targetY - currentY) > 0.02)
+      ) {
+        frame = window.requestAnimationFrame(render);
+      } else {
+        frame = 0;
+      }
+    };
+
+    const startRender = () => {
+      if (!frame && inView) frame = window.requestAnimationFrame(render);
+    };
+
+    host.addEventListener("pointermove", (event) => {
+      const bounds = host.getBoundingClientRect();
+      const px = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const py = (event.clientY - bounds.top) / bounds.height - 0.5;
+      targetX = -8 - px * 20;
+      targetY = 4 + py * 14;
+      startRender();
+    });
+
+    host.addEventListener("pointerleave", () => {
+      targetX = -8;
+      targetY = 4;
+      startRender();
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        if (!inView && frame) {
+          window.cancelAnimationFrame(frame);
+          frame = 0;
+        } else if (inView) {
+          startRender();
         }
-
-        renderer.setPixelRatio(
-          Math.min(window.devicePixelRatio || 1, finePointer ? 1.35 : 1)
-        );
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.OrthographicCamera(-2.2, 2.2, 2.2, -2.2, 0.1, 10);
-        camera.position.z = 6;
-
-        const orbit = new THREE.Group();
-        scene.add(orbit);
-        scene.add(new THREE.AmbientLight(0xffffff, 1.4));
-
-        const ringMaterials = [
-          new THREE.MeshBasicMaterial({
-            color: 0xfbf5e7,
-            transparent: true,
-            opacity: 0.58
-          }),
-          new THREE.MeshBasicMaterial({
-            color: 0xffac00,
-            transparent: true,
-            opacity: 0.52
-          })
-        ];
-        const innerRing = new THREE.Mesh(
-          new THREE.TorusGeometry(1.76, 0.008, 5, 144),
-          ringMaterials[0]
-        );
-        innerRing.rotation.set(0.62, 0.12, -0.18);
-        const outerRing = new THREE.Mesh(
-          new THREE.TorusGeometry(2.04, 0.006, 5, 144),
-          ringMaterials[1]
-        );
-        outerRing.rotation.set(-0.74, 0.16, 0.08);
-        orbit.add(innerRing, outerRing);
-
-        const nodeMaterials = [
-          new THREE.MeshStandardMaterial({ color: 0xffac00, roughness: 0.32 }),
-          new THREE.MeshStandardMaterial({ color: 0xfbf5e7, roughness: 0.38 })
-        ];
-        [-0.48, 1.06, 2.82, 4.35].forEach((angle, index) => {
-          const node = new THREE.Mesh(
-            new THREE.IcosahedronGeometry(index === 0 ? 0.065 : 0.045, 1),
-            nodeMaterials[index % nodeMaterials.length]
-          );
-          node.position.set(
-            2.02 * Math.cos(angle),
-            2.02 * Math.sin(angle),
-            index % 2 ? 0.1 : -0.08
-          );
-          orbit.add(node);
-        });
-
-        let inView = true;
-        let frame = 0;
-        let targetX = 0;
-        let targetY = 0;
-
-        const render = () => renderer.render(scene, camera);
-        const resize = () => {
-          const width = canvas.clientWidth;
-          const height = canvas.clientHeight;
-          if (!width || !height) return;
-
-          const aspect = width / height;
-          camera.left = -2.2 * aspect;
-          camera.right = 2.2 * aspect;
-          camera.top = 2.2;
-          camera.bottom = -2.2;
-          camera.updateProjectionMatrix();
-          renderer.setSize(width, height, false);
-          render();
-        };
-
-        const animateToPointer = () => {
-          if (frame || reducedMotion || !finePointer || !inView) return;
-
-          const step = () => {
-            orbit.rotation.x += (targetX - orbit.rotation.x) * 0.09;
-            orbit.rotation.y += (targetY - orbit.rotation.y) * 0.09;
-            render();
-
-            if (
-              Math.abs(targetX - orbit.rotation.x) +
-                Math.abs(targetY - orbit.rotation.y) <
-              0.001
-            ) {
-              orbit.rotation.set(targetX, targetY, 0);
-              frame = 0;
-              render();
-              return;
-            }
-
-            frame = window.requestAnimationFrame(step);
-          };
-
-          frame = window.requestAnimationFrame(step);
-        };
-
-        if (finePointer && !reducedMotion) {
-          host.addEventListener("pointermove", (event) => {
-            const bounds = host.getBoundingClientRect();
-            targetX = ((event.clientY - bounds.top) / bounds.height - 0.5) * 0.18;
-            targetY = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.24;
-            animateToPointer();
-          });
-          host.addEventListener("pointerleave", () => {
-            targetX = 0;
-            targetY = 0;
-            animateToPointer();
-          });
-        }
-
-        if ("ResizeObserver" in window) {
-          new ResizeObserver(resize).observe(host);
-        } else {
-          window.addEventListener("resize", resize, { passive: true });
-        }
-
-        if ("IntersectionObserver" in window) {
-          new IntersectionObserver(([entry]) => {
-            inView = entry.isIntersecting;
-            if (inView) render();
-          }).observe(host);
-        }
-
-        resize();
-      })
-      .catch(() => {
-        canvas.hidden = true;
-      });
+      }).observe(host);
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -475,8 +475,10 @@
     renderProjects();
     initNavigation();
     initReveals();
+    initFocusCards();
+    initProjectCards();
     initImageFallbacks();
-    initHeroScene();
+    initHeroPortrait();
     initYear();
   }
 
